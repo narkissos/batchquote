@@ -52,11 +52,24 @@ nav small{display:none}nav .row{gap:10px;font-size:13px}header{margin-bottom:12p
 input,select{scroll-margin-bottom:90px}.stat{grid-template-columns:1fr .55fr minmax(78px,auto)}
 }
 @media(max-width:390px){strong{font-size:19px}strong:before{font-size:19px;margin-right:4px}.stat{grid-template-columns:1fr 1fr}.line{display:none}}
+#privacy[hidden],#privacy button[hidden]{display:none}
+#privacy{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #cddacb;background:#edf3e9;border-radius:12px;padding:12px 16px;margin:15px 0;font-size:13px}
+#privacy>div:first-child{flex:1 1 320px}#privacy p{margin:3px 0}
+#privacy .links{gap:8px}#privacy button{font-size:13px;background:#fffefa}
+#privacy button:hover{background:#e3eadf}
+#privacy details{margin-top:3px}
 </style>
 <main>
 <noscript>This calculator needs JavaScript. Calculations run in your browser.</noscript>
 <nav><strong>BatchQuote</strong><div class="row"><small>US · USD</small><a href="#feedback" data-t="反馈|Feedback"></a><button id="lang">中文</button></div></nav>
 <header><div><h1 data-t="这笔定制单，报价够吗？|Will this custom order pay off?"></h1><p data-t="适用于美国 Etsy 卖家。输入整批报价，看看用券和站外广告费如何影响结余。|For US Etsy sellers. Check what you keep after labor, a shop coupon and Offsite Ads."></p></div></header>
+<section hidden id="privacy" aria-label="Analytics">
+<div><b data-t="允许可选的使用统计？|Allow optional usage analytics?"></b>
+<p data-t="我们的自建服务会收到页面访问、操作类型、界面语言、来源分类和随机浏览器编号。报价、成本和草稿不会发送。拒绝不影响使用。|Our own service receives visits, action types, interface language, source categories and a random browser ID. Quotes, costs and drafts stay private. All features work if you decline."></p>
+<details><summary data-t="隐私与撤回|Privacy and withdrawal"></summary>
+<p data-t="偏好和同意后的随机编号在本机保存 90 天。统计事件由 stats.quantvire.com 滚动保留 90 天。服务器处理请求时会收到 IP 地址，统计库不保存 IP，也不录屏。可在页尾关闭统计并移除本机编号，已发送的事件会按期清理。|Your choice and, if enabled, a random ID stay in this browser for 90 days. We keep events on stats.quantvire.com for 90 days. The server receives your IP but the analytics database does not store it. No session replay. Turn analytics off in the footer to clear your ID and stop future events. Earlier events expire on schedule."></p></details></div>
+<div class="links"><button id="decline" data-t="拒绝|Decline"></button><button id="allow" data-t="允许统计|Allow analytics"></button></div>
+</section>
 <div class="actions"><small class="status" id="mode"></small><div class="links"><button id="clear" data-t="新建报价|New quote"></button><button id="reset" data-t="重置示例|Reset example"></button></div></div>
 <div class="grid">
 <article><form id="form" autocomplete="off" onsubmit="return false">
@@ -102,6 +115,7 @@ input,select{scroll-margin-bottom:90px}.stat{grid-template-columns:1fr .55fr min
 <p class="muted" data-t="提交后，GitHub 用户名和内容会公开。请勿添加买家资料、店铺信息、订单号或截图。|Your GitHub username and post will be public. Leave out names, shop details, order IDs and screenshots."></p>
 </article>
 <footer><span data-t="报价仅在本机计算，刷新将重置。独立工具，与 Etsy 无关联。|Quotes stay in this tab. Reload to reset. Independent of Etsy."></span><div class="links"><a id="exampleLink" href="https://narkissos.github.io/batchquote/example.png" target="_blank" rel="noopener" data-t="示例图|Example card"></a><a href="https://github.com/narkissos/batchquote" target="_blank" rel="noopener">GitHub</a></div></footer>
+<div class="links" id="preference" style="margin-top:12px"><small id="privacyState" role="status"></small><button id="analyticsChange" hidden></button></div>
 <a href="#answer" hidden id="mobile"><span data-t="两项同时发生时 ↗|Both applied · view results ↑"></span><b id="quick"></b></a></main>
 <script>
 const $=id=>document.getElementById(id), money=c=>(c<0?'−':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -162,7 +176,7 @@ function draw(){
  if(!diff)$('delta').textContent=t('正好达到目标|Target met');
  $('floor').textContent=floor===null?t('超出计算范围|Out of range'):money(floor);
  $('use').hidden=floor===null||floor===d.price;
- $('use').onclick=()=>{example=false;$('price').value=floor/100;draw()};
+ $('use').onclick=()=>{metrics.action('apply');example=false;$('price').value=floor/100;draw()};
  const labels=['均未发生|Neither','仅用券|Coupon only','仅站外广告|Offsite Ads only','用券和广告|Both'];
  $('stats').innerHTML=vals.map((v,i)=>'<div class="stat"><span>'+t(labels[i])+'</span><div class="line"><i class="'+(v<0?'red':'')+'" style="width:'+Math.abs(v)/Math.max(1,...vals.map(Math.abs))*100+'%"></i></div><b class="'+(v<0?'loss':'')+'">'+money(v)+'</b></div>').join('');
  $('meta').innerHTML='<span>'+t('比无折扣无广告少 |Difference vs. neither ')+money(vals[0]-all.net)+'</span><span>'+t('每件结余 |Per piece ')+money(Math.round(all.net/d.qty))+'</span>';
@@ -183,9 +197,113 @@ function feedback(){
 }
 $('impact').onchange=$('task').onchange=feedback;
 $('copyFeedback').onclick=async()=>{try{await navigator.clipboard.writeText($('preview').textContent);$('copyFeedback').textContent=t('已复制|Copied')}catch{const r=document.createRange();r.selectNodeContents($('preview'));getSelection().removeAllRanges();getSelection().addRange(r);$('copyFeedback').textContent=t('请手动复制|Copy manually')}};
-function render(){document.documentElement.lang=en?'en':'zh-CN';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=en?'中文':'English';draw();feedback()}
-$('lang').onclick=()=>{en=!en;render()};$('form').oninput=()=>{example=false;draw()};$('reset').onclick=()=>{example=true;$('form').reset();draw()};
-$('clear').onclick=()=>{example=false;for(const [,id] of fields)$(id).value=['qty','price','unit','ad'].includes(id)?'':'0';draw();$('qty').focus()};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('draft').value);$('copy').textContent=t('已复制|Copied')}catch{$('draft').select();$('copy').textContent=t('请手动复制|Copy manually')}};
+// Optional self-hosted events. No SDK, autocapture or replay.
+function makeMetrics(){
+ const endpoint='https://stats.quantvire.com/v1/event';
+ const key='batchquote:analytics:v1', lifetime=90*86400000;
+ const enabled=location.origin==='https://narkissos.github.io' &&
+   /^\/batchquote\/(index\.html)?$/.test(location.pathname);
+ const blocked=()=>navigator.globalPrivacyControl===true || navigator.doNotTrack==='1';
+ const events=['view','start','complete','apply','copy','feedback'];
+ // Never pass raw query parameters, referrers or DOM values to capture.
+ function source(){
+   const params=new URLSearchParams(location.search);
+   const code=params.get('utm_content');
+   if(/^(?:x_(?:post|reply)|reddit|youtube)_[0-9]{2}$/.test(code)||code==='github_readme')return code;
+   const channel=params.get('utm_source');
+   if(['x','reddit','github','youtube'].includes(channel))return channel;
+   try{
+     const domain=new URL(document.referrer).hostname;
+     if(['t.co','x.com','twitter.com','www.twitter.com'].includes(domain))return 'x';
+     if(domain==='youtube.com'||domain.endsWith('.youtube.com')||domain==='youtu.be')return 'youtube';
+     if(domain==='github.com')return 'github';
+     if(domain==='reddit.com'||domain.endsWith('.reddit.com'))return 'reddit';
+     return 'other';
+   }catch{return 'direct_or_unknown'}
+ }
+ let id='',seen=false,mode='example',started=false,completed=false,timer,review=false;
+ function read(){
+   try{
+     const v=JSON.parse(localStorage.getItem(key));
+     if(!v||v.until<=Date.now()||!Number.isFinite(v.until))return '';
+     if(v.id==='no')return 'no';
+     if(typeof v.id==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(v.id))return v.id;
+   }catch{}
+   return '';
+ }
+ function active(){return enabled&&!blocked()&&!!id&&id===read()}
+ function capture(event,kind=mode){
+   if(!active()||!events.includes(event)||!['example','edited','new'].includes(kind))return;
+   try{
+     const payload={project:'batchquote',visitor:id,id:crypto.randomUUID(),event,
+       channel:source(),mode:kind,language:en?'en':'zh'};
+     fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+       redirect:'error',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(()=>{});
+   }catch{}
+ }
+ function reset(kind){
+   clearTimeout(timer);mode=kind;started=false;completed=false;
+ }
+ function complete(){
+   clearTimeout(timer);
+   if(started&&!completed&&active()&&$('form').checkValidity()){
+     completed=true;capture('complete');
+   }
+ }
+ function edit(){
+   if(mode==='example')mode='edited';
+   if(!active())return;
+   if(!started){started=true;capture('start')}
+   clearTimeout(timer);
+   if(!completed&&$('form').checkValidity())timer=setTimeout(complete,1500);
+ }
+ function action(event){complete();capture(event)}
+ function paint(){
+   if(!enabled)return;
+   const state=read(),on=active(),locked=blocked();
+   $('privacy').hidden=locked||(!review&&!!state);
+   $('analyticsChange').hidden=locked||!state||review;
+   $('privacyState').textContent=locked?t('浏览器隐私设置已关闭统计|Analytics blocked by your browser preference'):
+      on?t('使用统计已开启|Analytics on'):t('使用统计已关闭|Analytics off');
+   $('analyticsChange').textContent=on?t('关闭并移除编号|Turn off and clear ID'):t('更改统计偏好|Change analytics choice');
+ }
+ function sync(){
+   const state=read(),next=blocked()||state==='no'?'':state;
+   if(next!==id){id=next;seen=false;reset(mode)}
+   if(id&&!seen){seen=true;capture('view')}
+   paint();
+ }
+ function decide(allow){
+   if(!enabled||blocked())return;
+   review=false;
+   try{
+     localStorage.removeItem(key);
+     localStorage.setItem(key,JSON.stringify({id:allow?crypto.randomUUID():'no',until:Date.now()+lifetime}));
+     sync();
+   }catch{
+     id='';reset(mode);paint();$('privacy').hidden=true;
+     $('privacyState').textContent=t('无法保存偏好，统计关闭|Storage unavailable. Analytics off.');
+   }
+ }
+ if(enabled){
+   $('allow').onclick=()=>decide(true);$('decline').onclick=()=>decide(false);
+   $('analyticsChange').onclick=()=>{if(active())decide(false);else{review=true;paint();$('decline').focus()}};
+   window.addEventListener('storage',e=>{if(e.key===key||e.key===null){review=false;sync()}});
+   window.addEventListener('pageshow',sync);
+   window.addEventListener('pagehide',complete);
+   sync();
+ }
+ return {edit,reset,action,paint,copyDone(){
+   complete();
+   const kind=mode,owner=id,ok=active();
+   return ()=>{if(ok&&owner===id)capture('copy',kind)}
+ }};
+}
+const metrics=makeMetrics();
+function render(){document.documentElement.lang=en?'en':'zh-CN';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=en?'中文':'English';draw();feedback();metrics.paint()}
+$('lang').onclick=()=>{en=!en;render()};$('form').oninput=()=>{example=false;draw();metrics.edit()};$('reset').onclick=()=>{example=true;metrics.reset('example');$('form').reset();draw()};
+$('clear').onclick=()=>{example=false;metrics.reset('new');for(const [,id] of fields)$(id).value=['qty','price','unit','ad'].includes(id)?'':'0';draw();$('qty').focus()};
+$('issue').addEventListener('click',()=>{if($('issue').hasAttribute('href'))metrics.action('feedback')});
+$('copy').onclick=async()=>{const copied=metrics.copyDone();try{await navigator.clipboard.writeText($('draft').value);copied();$('copy').textContent=t('已复制|Copied')}catch{$('draft').select();$('copy').textContent=t('请手动复制|Copy manually')}};
 render();
 </script></html>
