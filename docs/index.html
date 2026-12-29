@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BatchQuote · Free custom order calculator for US Etsy sellers</title>
+<meta name="description" content="Estimate what you keep after labor, coupons and Etsy Offsite Ads. Check a US custom order, find your minimum bundle price and copy a buyer message.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="BatchQuote · Would you take this $500 order?">
+<meta property="og:description" content="Check four checkout scenarios before quoting a custom batch. Free, local calculations for US Etsy sellers.">
+<meta property="og:image" content="https://narkissos.github.io/batchquote/example.png">
+<meta property="og:url" content="https://narkissos.github.io/batchquote/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#123d35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23123d35'/%3E%3Cpath d='M32 10v44M10 32h44M16 16l32 32M16 48l32-32' stroke='%23c9f09c' stroke-width='7'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ed;color:#192f2b;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;padding:0 28px 46px;margin:auto}nav,header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px;border-bottom:1px solid #ced4c8}
+strong{font:700 25px Georgia;letter-spacing:-1px}strong:before{content:'✳';font:26px Arial;color:#cd522c;margin-right:8px}
+button,select,input,textarea{font:inherit;color:inherit}button,summary{cursor:pointer}button{background:transparent;border:1px solid #c1cabe;border-radius:9px;padding:8px 14px;font-weight:600}button:hover{background:#e3eadf}button:active{transform:translateY(1px)}
+header{margin:28px 0 22px}h1,h2,p{margin:0}h1{font-size:clamp(25px,3.2vw,37px);line-height:1.25;letter-spacing:-.04em}header p{color:#546660;margin-top:7px}
+.grid{display:grid;grid-template-columns:1fr 1.08fr;gap:22px;align-items:start}article,aside{border-radius:19px;border:1px solid #d9ded3;background:#fffefa;overflow:hidden}
+article,.inside{padding:23px 26px}h2{font-size:17px;letter-spacing:-.02em}small,footer,details{font-size:13px;color:#546660}b{font-weight:650}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 15px;margin-top:14px}label{font-size:13px;font-weight:550;display:flex;flex-direction:column;justify-content:end;gap:5px;color:#41554f}
+input,select{background:#fbfbf6;width:100%;height:42px;border:1px solid #cfd7cb;border-radius:8px;padding:6px 10px;font-size:17px;font-weight:600;color:#162e29}
+input:invalid{border-color:#c75337}input:focus,select:focus,button:focus-visible,textarea:focus{outline:2px solid #219078;outline-offset:1px}
+hr{border:none;border-top:1px solid #e1e4db;margin:20px 0}.top{background:#123d35;color:white;padding:23px 26px}.top small{color:#d5e7df}.money{color:#c9f09c;font-size:clamp(35px,4vw,48px);line-height:1.4;letter-spacing:-.04em;font-weight:640;overflow-wrap:anywhere}.bad{color:#ffaf90}
+.target{border-top:1px solid #52736b;margin-top:14px;padding-top:14px;flex-wrap:wrap}.target b{font-size:22px}.target button{background:#c9f09c;color:#123d35;border:0}.target button:hover{background:#e2ffbe}
+.list{margin-top:14px}.stat{display:grid;grid-template-columns:minmax(110px,1.25fr) 1fr minmax(80px,auto);align-items:center;gap:8px;padding:8px 0;font-size:14px}.stat b{text-align:right}.loss{color:#b43b1a}.line{background:#eeeee6;display:flex;height:7px;border-radius:6px;overflow:hidden}.line i{background:#418778;border-radius:5px}
+.line .red{background:#da6b44}.meta{display:flex;gap:6px;flex-wrap:wrap}.meta span{background:#efeee5;padding:4px 9px;border-radius:6px;color:#495c56;font-size:12px}
+details{margin-top:12px}summary{font-weight:600}details p{margin:9px 0}a{color:#156557}
+textarea{border-radius:8px;background:#f7f7f0;width:100%;resize:vertical;border:1px solid #dee1d7;font-size:14px;padding:10px;margin-top:10px;display:block}
+#copy{color:#fff;background:#19574c;border:0;font-size:13px}footer{margin-top:20px;flex-wrap:wrap}#error{padding:26px;color:#ac3d25}.muted{color:#546660;font-size:13px;margin-top:10px}
+@media(max-width:760px){main{padding:0 14px 35px}nav{height:63px}.grid{grid-template-columns:1fr;gap:15px}header{margin:20px 0 16px;flex-wrap:wrap}article,.top,.inside{padding:18px}.stat{grid-template-columns:1.4fr .7fr auto}.fields{gap:12px}button{font-size:13px}strong{font-size:22px}}
+.links{display:flex;gap:17px;align-items:center;flex-wrap:wrap;font-size:14px}
+.links a,nav a{font-weight:600;text-underline-offset:4px}
+.links button{font-size:13px}
+#feedback{margin-top:20px;scroll-margin-top:12px}
+#feedback select{font-size:15px}
+#feedback p{max-width:74ch;margin:8px 0}
+#preview{white-space:pre-wrap;border-left:3px solid #87b69a;padding-left:13px;margin:14px 0;font-size:14px}
+#issue{border-radius:8px;background:#19574c;color:white;display:inline-block;padding:10px 15px;text-decoration:none;font-weight:600}
+#issue[aria-disabled=true]{background:#536660;cursor:default}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 0 16px}
+.actions small{font-weight:650}.actions button{font-size:13px}
+.status{padding:4px 9px;border-radius:6px;background:#e3eee2}
+#mobile{display:none}
+.grid>*{min-width:0}.stat b{overflow-wrap:anywhere}
+@media(max-width:760px){
+nav small{display:none}nav .row{gap:10px;font-size:13px}header{margin-bottom:12px}
+.actions .links{gap:6px}.actions button{padding:7px 9px}
+#mobile{position:fixed;bottom:0;left:0;right:0;background:#123d35;color:#fff;padding:11px 18px calc(11px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;box-shadow:0 -3px 10px #123d3520;text-decoration:none;font-size:14px}
+#mobile[hidden]{display:none}#mobile b{font-size:19px;color:#c9f09c}main{padding-bottom:100px}
+.fields label{overflow-wrap:anywhere;min-width:0}.fields input{min-width:0}#feedback .fields{grid-template-columns:1fr}#feedback select{font-size:16px}
+input,select{scroll-margin-bottom:90px}.stat{grid-template-columns:1fr .55fr minmax(78px,auto)}
+}
+@media(max-width:390px){strong{font-size:19px}strong:before{font-size:19px;margin-right:4px}.stat{grid-template-columns:1fr 1fr}.line{display:none}}
+</style>
+<main>
+<noscript>This calculator needs JavaScript. Calculations run in your browser.</noscript>
+<nav><strong>BatchQuote</strong><div class="row"><small>US · USD</small><a href="#feedback" data-t="反馈|Feedback"></a><button id="lang">中文</button></div></nav>
+<header><div><h1 data-t="这笔定制单，报价够吗？|Will this custom order pay off?"></h1><p data-t="适用于美国 Etsy 卖家。输入整批报价，看看用券和站外广告费如何影响结余。|For US Etsy sellers. Check what you keep after labor, a shop coupon and Offsite Ads."></p></div></header>
+<div class="actions"><small class="status" id="mode"></small><div class="links"><button id="clear" data-t="新建报价|New quote"></button><button id="reset" data-t="重置示例|Reset example"></button></div></div>
+<div class="grid">
+<article><form id="form" autocomplete="off" onsubmit="return false">
+<div class="row"><h2 data-t="01　整单报价|01　Your offer"></h2><small data-t="单个定制链接，购买数量 1|One custom listing, qty 1"></small></div>
+<div class="fields" id="offer"></div><hr>
+<h2 data-t="02　生产与履约|02　Production & delivery"></h2>
+<div class="fields" id="costs"></div><p class="muted" id="total"></p><hr>
+<h2 data-t="03　结账时的变数|03　Checkout scenarios"></h2>
+<div class="fields" id="risks"></div>
+<p class="muted" data-t="填可能适用的卖家出资折扣。是否用券、是否归因于广告均由实际订单决定。|Enter a possible seller-funded discount. Coupon eligibility and ad attribution depend on the actual order."></p>
+</form></article>
+<aside id="answer"><div id="error" hidden role="status"></div>
+<div id="results"><div class="top" aria-live="polite">
+<small data-t="用券且归因广告时 · 扣人工后预计结余|After labor · coupon + attributed ad"></small><div class="money" id="net"></div><div id="delta"></div>
+<div class="row target"><div><small data-t="达到目标的最低整美元商品报价|Lowest whole-dollar item quote for your target"></small><br><b id="floor"></b></div><button id="use" data-t="采用此价|Use price"></button></div></div>
+<div class="inside">
+<h2 data-t="同一份报价，四种结果|One quote, four outcomes"></h2><div id="stats" class="list"></div>
+<div class="meta" id="meta"></div>
+<details><summary data-t="核对双重情景的每一笔费用|Check the combined scenario"></summary><div id="fees"></div></details>
+<hr><div class="row"><h2 data-t="给买家的报价草稿|Buyer message"></h2><button id="copy" data-t="复制英文|Copy draft"></button></div>
+<textarea readonly rows="4" id="draft" aria-label="Buyer message"></textarea>
+<p class="muted" data-t="沿用当前报价，点击「采用此价」才会调整。复制前确认金额，草稿不含成本。|Uses your current offer until you select Use price. Review before sending. Costs stay private."></p>
+</div></div></aside></div>
+<article style="margin-top:18px"><details style="margin:0"><summary data-t="假设、费率及适用范围|Assumptions, fees & scope"></summary>
+<p data-t="仅模拟美国卖家、美国银行账户、美元收款，整批作为一件商品出售。卖家券仅减商品价，买家运费不变。税率为自行估计的有效税率，按折后商品加运费估税，仅用于支付处理费。|US seller and bank, USD, one bundle sold as a single unit. A seller coupon reduces the item subtotal only. Estimated effective sales tax on discounted items and shipping affects processing fees only."></p>
+<p data-t="交易费 6.5%，支付处理费 3% 加 $0.25，上架费 $0.20 一次。站外广告费按折后商品加运费计，单笔上限 $100。按店铺状态选择 12% 或 15%，仅停用时选 0%。|Transaction 6.5%, processing 3% plus $0.25, one $0.20 listing fee. Offsite Ads apply to discounted items and shipping, capped at $100 per order. Use your shop’s 12% or 15% rate, or 0% if opted out."></p>
+<p data-t="每项四舍五入到美分。最低报价按用券且归因广告的情景反推，不预测发生概率。未计退款、其他广告、汇兑、未填的间接成本和所得税。仅供估算，请与实际账单核对。|Each line rounds to cents. The quote floor assumes both events and does not predict their likelihood. Excludes refunds, other ads, currency conversion, unentered overhead and income taxes. Check estimates against your statement."></p>
+<a href="https://www.etsy.com/legal/fees/" target="_blank" rel="noopener">Etsy Fees</a> · <a href="https://www.etsy.com/legal/etsy-payments/" target="_blank" rel="noopener">Etsy Payments</a> · <a href="https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work" target="_blank" rel="noopener">Offsite Ads</a></details></article>
+<article id="feedback">
+<h2 data-t="这次试算帮你做决定了吗？|Did this change your quote?"></h2>
+<p data-t="请只选择下方选项。报价和成本不会随反馈附上。下一步将打开 GitHub 的公开议题草稿，登录后由你决定是否发布。|Only the choices below go into the draft. Your quote and costs stay here. Review the public issue on GitHub and sign in if you want to post it."></p>
+<div class="fields">
+<label><span data-t="这次使用场景|What did you try?"></span><select id="task">
+<option value="" data-t="选择场景|Choose one"></option>
+<option data-t="示例数据|The example"></option><option data-t="核对一笔已完成订单|A completed order"></option><option data-t="第一次用于新询价|My first live quote here"></option><option data-t="再次用于新询价|Another live quote here"></option>
+</select></label>
+<label><span data-t="结果|What happened?"></span><select id="impact">
+<option value="" data-t="选择结果|Choose one"></option>
+<option data-t="调整了报价或范围|Changed my price or scope"></option><option data-t="保留原报价|Kept my quote"></option><option data-t="放弃接单|Declined the job"></option><option data-t="和账单基本一致|Close to my statement"></option><option data-t="账单差异超过 1 美元|Statement differs by over $1"></option><option data-t="算不出需要的结果|Could not finish"></option><option data-t="还在了解|Just exploring"></option>
+</select></label></div>
+<div id="preview" aria-live="polite"></div>
+<div class="links"><a id="issue" rel="noopener noreferrer" target="_blank" aria-disabled="true" data-t="去 GitHub 检查草稿 ↗|Review on GitHub ↗"></a><button id="copyFeedback" disabled data-t="复制反馈|Copy feedback"></button></div>
+<p class="muted" data-t="提交后，GitHub 用户名和内容会公开。请勿添加买家资料、店铺信息、订单号或截图。|Your GitHub username and post will be public. Leave out names, shop details, order IDs and screenshots."></p>
+</article>
+<footer><span data-t="报价仅在本机计算，刷新将重置。独立工具，与 Etsy 无关联。|Quotes stay in this tab. Reload to reset. Independent of Etsy."></span><div class="links"><a id="exampleLink" href="https://narkissos.github.io/batchquote/example.png" target="_blank" rel="noopener" data-t="示例图|Example card"></a><a href="https://github.com/narkissos/batchquote" target="_blank" rel="noopener">GitHub</a></div></footer>
+<a href="#answer" hidden id="mobile"><span data-t="两项同时发生时 ↗|Both applied · view results ↑"></span><b id="quick"></b></a></main>
+<script>
+const $=id=>document.getElementById(id), money=c=>(c<0?'−':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+let en=location.hash!=='#zh',t=s=>s.split('|')[+en],example=true;
+const fields=[
+['offer','qty','这批共几件|Pieces in bundle',50,10000,1,1],
+['offer','price','整批商品报价 $|Bundle price $',500,9999999,.01,.01],
+['offer','post','向买家收运费 $|Shipping charged $',0],
+['offer','goal','扣人工后想留 $|Target after labor $',50],
+['costs','unit','单件材料及包装 $|Materials per piece $',5,1000],
+['costs','other','整单其他成本 $|Other batch costs $',0],
+['costs','hours','总工时（小时）|Total hours',4,10000],
+['costs','wage','每小时工费 $|Hourly pay $',25,10000],
+['costs','ship','实际寄送成本 $|Actual shipping $',15],
+['risks','coupon','店铺优惠 %|Shop coupon %',10,95],
+['risks','ad','站外广告费率|Offsite Ads rate',12],
+['risks','tax','预估有效销售税率 %|Est. sales tax %',0,30]];
+for(const [group,id,label,v,max=100000,step=.01,min=0] of fields){
+ const l=document.createElement('label'),s=document.createElement('span'),el=document.createElement(id==='ad'?'select':'input');
+ s.dataset.t=label;el.id=id;
+ if(id==='ad'){
+   el.required=true;
+   const placeholder=new Option('—','');placeholder.disabled=true;el.add(placeholder);
+   for(let n of [12,15,0])el.add(new Option(n+'%',n,n===v,n===v));
+ }
+ else Object.assign(el,{type:'number',required:true,min,max,step,defaultValue:v});
+ l.append(s,el);$(group).append(l);
+}
+// Currency in cents, percentages in basis points, hours in hundredths.
+function estimate(d,p,coupon=d.coupon,ad=d.ad){
+ const pct=(n,r)=>Math.round(n*r/10000);
+ const cut=pct(p,coupon),sale=p-cut+d.post,tax=pct(sale,d.tax);
+ const tx=pct(sale,650),proc=pct(sale+tax,300)+25,ads=Math.min(10000,pct(sale,ad));
+ const cost=d.unit*d.qty+Math.round(d.hours*d.wage/100)+d.other+d.ship;
+ return {sale,cut,tax,tx,proc,ads,cost,net:sale-cost-tx-proc-ads-20};
+}
+function floorQuote(d){
+ let lo=1,hi=9999999;
+ if(estimate(d,hi*100).net<d.goal)return null;
+ while(lo<hi){const m=Math.floor((lo+hi)/2);if(estimate(d,m*100).net>=d.goal)hi=m;else lo=m+1}
+ return lo*100;
+}
+function draw(){
+ const ok=$('form').checkValidity();$('error').hidden=ok;$('results').hidden=!ok;$('total').textContent='';
+ $('mode').textContent=example?t('示例 · 50 件 |Example · 50 pieces'):t('当前试算 · 美元|Your estimate · USD');
+ $('mobile').hidden=!ok;
+ if(!ok){
+   const invalid=$('form').querySelector(':invalid');
+   $('error').textContent=invalid.parentElement.firstChild.textContent+' — '+invalid.validationMessage;
+   return;
+ }
+ const d=Object.fromEntries(fields.map(([,id])=>[id,Math.round(+$(id).value*(id==='qty'?1:100))]));
+ const all=estimate(d,d.price),floor=floorQuote(d),diff=all.net-d.goal;
+ const vals=[estimate(d,d.price,0,0).net,estimate(d,d.price,d.coupon,0).net,estimate(d,d.price,0).net,all.net];
+ $('quick').textContent=$('net').textContent=money(all.net);$('net').classList.toggle('bad',diff<0);
+ $('total').textContent=t('整单成本 |Total cost ')+money(all.cost)+t('　含人工 | · Labor ')+money(Math.round(d.hours*d.wage/100));
+ $('delta').textContent=(diff<0?t('距目标还差 |Short by '):t('超出目标 |Above target '))+money(Math.abs(diff));
+ if(!diff)$('delta').textContent=t('正好达到目标|Target met');
+ $('floor').textContent=floor===null?t('超出计算范围|Out of range'):money(floor);
+ $('use').hidden=floor===null||floor===d.price;
+ $('use').onclick=()=>{example=false;$('price').value=floor/100;draw()};
+ const labels=['均未发生|Neither','仅用券|Coupon only','仅站外广告|Offsite Ads only','用券和广告|Both'];
+ $('stats').innerHTML=vals.map((v,i)=>'<div class="stat"><span>'+t(labels[i])+'</span><div class="line"><i class="'+(v<0?'red':'')+'" style="width:'+Math.abs(v)/Math.max(1,...vals.map(Math.abs))*100+'%"></i></div><b class="'+(v<0?'loss':'')+'">'+money(v)+'</b></div>').join('');
+ $('meta').innerHTML='<span>'+t('比无折扣无广告少 |Difference vs. neither ')+money(vals[0]-all.net)+'</span><span>'+t('每件结余 |Per piece ')+money(Math.round(all.net/d.qty))+'</span>';
+ $('fees').innerHTML=[['优惠额（已扣）|Discount applied',all.cut],['折后含运费收入|Revenue incl. shipping',all.sale],['总成本|Costs',-all.cost],['交易费|Transaction',-all.tx],['支付处理费|Processing',-all.proc],['上架费|Listing',-20],['站外广告费|Offsite Ads',-all.ads],['预计结余|Remaining',all.net]].map(([k,v])=>'<div class="row"><span>'+t(k)+'</span><b>'+money(v)+'</b></div>').join('');
+ $('draft').value='Thanks for your inquiry! For '+d.qty+(d.qty===1?' piece':' pieces')+', my quote is '+money(d.price)+' for the full batch'+(d.post?', plus '+money(d.post)+' shipping':', including shipping')+'. Total before applicable discounts and tax: '+money(d.price+d.post)+'. Please confirm the details and deadline before I create the custom listing.';
+ $('copy').textContent=t($('copy').dataset.t);
+}
+function feedback(){
+ const choice=id=>$(id).selectedIndex>0?$(id).selectedOptions[0].dataset.t.split('|')[1]:'';
+ const a=choice('task'),b=choice('impact'),ready=Boolean(a&&b);
+ const body='Task — '+a+'\nResult — '+b+'\n\nBatchQuote · US custom orders';
+ $('preview').textContent=ready?body:t('选择两项即可预览英文草稿。|Choose both answers to preview the draft.');
+ $('copyFeedback').disabled=!ready;
+ $('copyFeedback').textContent=t($('copyFeedback').dataset.t);
+ $('issue').setAttribute('aria-disabled',String(!ready));
+ if(ready)$('issue').href='https://github.com/narkissos/batchquote/issues/new?'+new URLSearchParams({title:'Calculator feedback — '+a,body});
+ else $('issue').removeAttribute('href');
+}
+$('impact').onchange=$('task').onchange=feedback;
+$('copyFeedback').onclick=async()=>{try{await navigator.clipboard.writeText($('preview').textContent);$('copyFeedback').textContent=t('已复制|Copied')}catch{const r=document.createRange();r.selectNodeContents($('preview'));getSelection().removeAllRanges();getSelection().addRange(r);$('copyFeedback').textContent=t('请手动复制|Copy manually')}};
+function render(){document.documentElement.lang=en?'en':'zh-CN';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=en?'中文':'English';draw();feedback()}
+$('lang').onclick=()=>{en=!en;render()};$('form').oninput=()=>{example=false;draw()};$('reset').onclick=()=>{example=true;$('form').reset();draw()};
+$('clear').onclick=()=>{example=false;for(const [,id] of fields)$(id).value=['qty','price','unit','ad'].includes(id)?'':'0';draw();$('qty').focus()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('draft').value);$('copy').textContent=t('已复制|Copied')}catch{$('draft').select();$('copy').textContent=t('请手动复制|Copy manually')}};
+render();
+</script></html>
